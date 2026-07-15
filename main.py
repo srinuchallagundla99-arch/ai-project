@@ -1,4 +1,10 @@
 import sys
+import io
+
+# Fix Windows terminal encoding for Unicode/emoji support
+sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', errors='replace')
+sys.stderr = io.TextIOWrapper(sys.stderr.buffer, encoding='utf-8', errors='replace')
+
 from chatbot import AIChatbot
 
 # ANSI color codes for terminal formatting
@@ -26,7 +32,7 @@ def main():
     """Main execution loop for the CLI chatbot interface."""
     # Print welcome header
     print_separator("=", 65, COLOR_BLUE)
-    print(f"{COLOR_BOLD}{COLOR_BLUE}           🚀 WELCOME TO THE SIMPLE AI CHAT ASSISTANT{COLOR_RESET}")
+    print(f"{COLOR_BOLD}{COLOR_BLUE}        >> WELCOME TO THE SIMPLE AI CHAT ASSISTANT <<{COLOR_RESET}")
     print(f"{COLOR_BLUE}                 Powered by Gemini Flash Lite{COLOR_RESET}")
     print_separator("=", 65, COLOR_BLUE)
     print(f"Commands: {COLOR_BOLD}/help{COLOR_RESET} | {COLOR_BOLD}/clear{COLOR_RESET} | {COLOR_BOLD}/exit{COLOR_RESET}")
@@ -36,7 +42,7 @@ def main():
     # Initialize the Chatbot
     try:
         bot = AIChatbot()
-        print(f"{COLOR_GREEN}✓ Chatbot successfully initialized! Memory loaded.{COLOR_RESET}\n")
+        print(f"{COLOR_GREEN}[OK] Chatbot successfully initialized! Memory loaded.{COLOR_RESET}\n")
     except ValueError as ve:
         print(f"{COLOR_RED}{COLOR_BOLD}[Configuration Error]{COLOR_RESET} {ve}", file=sys.stderr)
         print(f"{COLOR_YELLOW}Hint: Copy .env.example to .env and fill in your GEMINI_API_KEY.{COLOR_RESET}", file=sys.stderr)
@@ -67,7 +73,7 @@ def main():
         elif prompt.lower() == "/clear":
             try:
                 bot.reset_session()
-                print(f"\n{COLOR_YELLOW}ℹ Memory wiped. Conversation history has been reset.{COLOR_RESET}\n")
+                print(f"\n{COLOR_YELLOW}[INFO] Memory wiped. Conversation history has been reset.{COLOR_RESET}\n")
             except Exception as e:
                 print(f"\n{COLOR_RED}[Error resetting memory]: {e}{COLOR_RESET}\n")
             continue
@@ -79,16 +85,15 @@ def main():
         try:
             print(f"{COLOR_YELLOW}AI is typing...{COLOR_RESET}", end="\r", flush=True)
             response = bot.send_prompt(prompt)
-            
-            # Clear the "AI is typing..." message using ANSI code or spacing
+
+            # Clear the "AI is typing..." message
             print(" " * 20, end="\r", flush=True)
-            
+
             # Print AI response
             print(f"{COLOR_BOLD}{COLOR_GREEN}AI > {COLOR_RESET}", end="")
             print(response)
             print()
         except RuntimeError as re:
-            # Clear "AI is typing..." and print error
             print(" " * 20, end="\r", flush=True)
             print(f"\n{COLOR_RED}{COLOR_BOLD}[Error]:{COLOR_RESET} {re}\n")
         except Exception as e:
