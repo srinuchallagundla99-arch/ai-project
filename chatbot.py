@@ -18,7 +18,7 @@ class AIChatbot:
     A modular chatbot helper class that interfaces with the Google Gemini API.
     Handles client initialization, session-based memory, and basic error scenarios.
     """
-    def __init__(self, model_name: str = "gemini-2.5-flash"):
+    def __init__(self, model_name: str = "gemini-2.0-flash"):
         """
         Initializes the Gemini API client and starts a chat session.
         """

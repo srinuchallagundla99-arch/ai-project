@@ -27,7 +27,7 @@ def main():
     # Print welcome header
     print_separator("=", 65, COLOR_BLUE)
     print(f"{COLOR_BOLD}{COLOR_BLUE}           🚀 WELCOME TO THE SIMPLE AI CHAT ASSISTANT{COLOR_RESET}")
-    print(f"{COLOR_BLUE}                 Powered by Gemini 2.5 Flash{COLOR_RESET}")
+    print(f"{COLOR_BLUE}                 Powered by Gemini 2.0 Flash{COLOR_RESET}")
     print_separator("=", 65, COLOR_BLUE)
     print(f"Commands: {COLOR_BOLD}/help{COLOR_RESET} | {COLOR_BOLD}/clear{COLOR_RESET} | {COLOR_BOLD}/exit{COLOR_RESET}")
     print_separator("-", 65, COLOR_BLUE)
